@@ -407,10 +407,33 @@
                     <div>
                         <!-- კლინიკის ბლანკის თავსართი (Letterhead) -->
                         <header class="border-b-2 border-teal-700 pb-4 mb-5 flex justify-between items-start gap-4">
-                            <div class="flex items-start gap-3">
-                                <div class="w-11 h-11 rounded-lg border-2 border-teal-700 flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-700" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"/>
+                            <div class="flex items-center gap-3.5">
+                                <!-- კლინიკის ლოგო (HM CENTER 2009) -->
+                                <div class="w-28 h-16 shrink-0 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" class="w-full h-full object-contain text-slate-900">
+                                        <!-- მარცხენა HM კონტურული მონოგრამა -->
+                                        <path d="M 28 65 H 190 V 112 H 105 V 162 H 92 V 112 H 28 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/>
+                                        <path d="M 22 155 H 35 V 275 H 92 V 212 H 170 V 275 H 183 V 112 H 235 L 275 162 L 315 112 H 366 V 245 H 353 V 125 H 321 L 275 182 L 229 125 H 196 V 288 H 157 V 225 H 105 V 288 H 22 Z" fill="currentColor"/>
+                                        <!-- ქვედა ჰორიზონტალური ხაზი -->
+                                        <path d="M 22 302 H 575 V 312 H 22 Z" fill="currentColor"/>
+                                        <!-- მარჯვენა ზედა შენობის ილუსტრაცია -->
+                                        <path d="M 402 95 L 468 62 V 168 Q 434 176 402 192 Z" fill="currentColor"/>
+                                        <!-- შენობის ზოლიანი ფასადი (ცენტრი) -->
+                                        <polygon points="478,66 534,94 534,106 478,78" fill="currentColor"/>
+                                        <polygon points="478,86 534,114 534,126 478,98" fill="currentColor"/>
+                                        <polygon points="478,106 534,134 534,146 478,118" fill="currentColor"/>
+                                        <polygon points="478,126 534,154 534,166 478,138" fill="currentColor"/>
+                                        <!-- შენობის ზოლიანი ფასადი (მარჯვენა) -->
+                                        <polygon points="540,94 574,78 574,90 540,106" fill="currentColor"/>
+                                        <polygon points="540,114 574,98 574,110 540,126" fill="currentColor"/>
+                                        <polygon points="540,134 574,118 574,130 540,146" fill="currentColor"/>
+                                        <polygon points="540,154 574,138 574,150 540,166" fill="currentColor"/>
+                                        <!-- მრუდე ძირი -->
+                                        <path d="M 388 205 Q 465 150 574 168 V 205 Z" fill="currentColor"/>
+                                        <!-- წარწერა 2009 -->
+                                        <text x="562" y="242" text-anchor="end" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="35" letter-spacing="3" fill="currentColor">2009</text>
+                                        <!-- წარწერა CENTER -->
+                                        <text x="415" y="294" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="56" letter-spacing="4" fill="currentColor">CENTER</text>
                                     </svg>
                                 </div>
                                 <div>
@@ -559,7 +582,8 @@
         const DEFAULT_CLINIC = {
             name: 'შ.პ.ს თბილისის სახელმწიფო სამედიცინო უნივერსიტეტისა და ინგოროყვას მაღალი სამედიცინო ტექნოლოგიების საუნივერსიტეტო კლინიკა',
             address: 'თბილისი, წინანდლის ქ. 9',
-            phone: '032 205 05 00'
+            phone: '032 205 05 00',
+            specialty: 'ორთოპედ-ტრავმატოლოგი'
         };
 
         // ავტომატური ნომრები მეორე ექიმისთვის
@@ -573,7 +597,7 @@
         // წამლების საბაზისო ჩაშენებული შაბლონები
         const BUILTIN_MED_TEMPLATES = [
             { id: 'tpl-1', name: 'კოქსიქეა', dosage: '90მგ', instructions: '1 აბი, 1-ჯერ დღეში ჭამის შემდეგ', duration: '10 დღე', builtin: true },
-            { id: 'tpl-2', name: 'პანტოპრა', dosage: '', instructions: '1 აბი, 1-ჯერ დღეში უზმოდ ჭამამდე 20 წუთით ადრე', duration: '10 დღე', builtin: true },
+            { id: 'tpl-2', name: 'პანტოპრა', dosage: '40მგ', instructions: '1 აბი, 1-ჯერ დღეში ჭამის შემდეგ', duration: '10 დღე', builtin: true },
             { id: 'tpl-3', name: 'სერტოფენის გელი', dosage: '', instructions: 'შესაზელად დღეში 3-ჯერ მტკივნეული ადგილის ირგვლივ', duration: '10 დღე', builtin: true },
             { id: 'tpl-4', name: 'მუსკომედი', dosage: '4მგ', instructions: '1 აბი, 2-ჯერ დღეში ჭამის შემდეგ', duration: '2 კვირა', builtin: true },
             { id: 'tpl-5', name: 'დუოტრიფსინი', dosage: '', instructions: '1 აბი, 2-ჯერ დღეში ჭამის დროს', duration: '2 კვირა', builtin: true },
@@ -755,7 +779,7 @@
                     document.getElementById('clinicName').value = data.clinicName ?? DEFAULT_CLINIC.name;
                     document.getElementById('clinicAddress').value = data.clinicAddress ?? DEFAULT_CLINIC.address;
                     document.getElementById('clinicPhone').value = data.clinicPhone ?? DEFAULT_CLINIC.phone;
-                    document.getElementById('doctorsSpecialty').value = data.doctorsSpecialty || '';
+                    document.getElementById('doctorsSpecialty').value = data.doctorsSpecialty || DEFAULT_CLINIC.specialty;
                     document.getElementById('doctor1Name').value = data.doctor1Name || '';
                     document.getElementById('doctor1Phone').value = data.doctor1Phone || '';
                     document.getElementById('doctor2Name').value = data.doctor2Name || '';
@@ -764,11 +788,13 @@
                     document.getElementById('clinicName').value = DEFAULT_CLINIC.name;
                     document.getElementById('clinicAddress').value = DEFAULT_CLINIC.address;
                     document.getElementById('clinicPhone').value = DEFAULT_CLINIC.phone;
+                    document.getElementById('doctorsSpecialty').value = DEFAULT_CLINIC.specialty;
                 }
             } catch (err) {
                 document.getElementById('clinicName').value = DEFAULT_CLINIC.name;
                 document.getElementById('clinicAddress').value = DEFAULT_CLINIC.address;
                 document.getElementById('clinicPhone').value = DEFAULT_CLINIC.phone;
+                document.getElementById('doctorsSpecialty').value = DEFAULT_CLINIC.specialty;
             }
         }
 
@@ -1243,7 +1269,9 @@
                 document.getElementById(id).addEventListener('input', renderPreview);
             });
 
-            fillDemoData(true);
+            updateAgeField();
+            renderMedicationInputs();
+            renderPreview();
         });
     </script>
 </body>
